@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karu by ToyOS | AI Astronaut Pet</title>
+    <meta
+      name="description"
+      content="Karu is an AI-driven dimensional astronaut pet by ToyOS, designed for memory recording, hover flight, and projection interaction."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-tone="launch">
+    <div class="video-stage" aria-hidden="true">
+      <video
+        id="bg-a"
+        class="bg-video is-active"
+        muted
+        autoplay
+        loop
+        playsinline
+        preload="auto"
+        src="./assets/video/hero-concept.mp4"
+      ></video>
+      <video id="bg-b" class="bg-video" muted loop playsinline preload="metadata"></video>
+      <img id="ambient-gif" class="ambient-gif" alt="" />
+      <div class="video-vignette"></div>
+      <div class="moon-grid"></div>
+      <div class="soft-orbit orbit-one"></div>
+      <div class="soft-orbit orbit-two"></div>
+    </div>
+
+    <div id="intro-gate" class="opening-gate" role="dialog" aria-label="Karu opening transmission">
+      <audio id="bgm" src="./assets/audio/space-cute-bgm.mp3" loop preload="metadata"></audio>
+      <audio id="signal-sfx" src="./assets/audio/mysterious-signal.mp3" preload="auto"></audio>
+      <audio id="robot-sfx" src="./assets/audio/robot-signal.mp3" preload="auto"></audio>
+      <audio id="wink-sfx" src="./assets/audio/wink.mp3" preload="metadata"></audio>
+      <div class="gate-stars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="signal-window">
+        <p class="transmission-label">Deep-space transmission 00:KARU</p>
+        <h2>Mysterious signal from Moon Town.</h2>
+        <div class="signal-screen">
+          <video muted autoplay loop playsinline preload="auto" src="./assets/video/boot-sequence.mp4"></video>
+          <img src="./assets/intro/star-eyes.png" alt="Karu star-eye signal" />
+          <div class="scan-line" aria-hidden="true"></div>
+        </div>
+        <p>
+          A tiny AI life is waking up in orbit. Receive the signal to enter with sound, or enter quietly.
+        </p>
+        <div class="gate-actions">
+          <button id="enter-site" class="primary-action" type="button">
+            <span class="play-icon" aria-hidden="true"></span>
+            Receive Karu signal
+          </button>
+          <button id="skip-intro" class="ghost-action" type="button">
+            <span class="arrow-icon" aria-hidden="true"></span>
+            Enter quietly
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand-lockup" href="#top" aria-label="Karu home">
+        <span class="brand-logo-shell">
+          <img src="./assets/brand/toyos-logo-white.png" alt="ToyOS" />
+        </span>
+        <span class="brand-divider"></span>
+        <span class="karu-mark">
+          <img src="./assets/brand/karu-wordmark-source.png" alt="Karu" />
+        </span>
+      </a>
+      <div class="nav-links" aria-label="Story sections">
+        <a href="#origin">Story</a>
+        <a href="#orbit">Orbit</a>
+        <a href="#mood">Mood</a>
+        <a href="#town">Town</a>
+        <a href="#product">Product</a>
+        <a href="#pledge">Kickstarter</a>
+      </div>
+      <a class="nav-cta" href="#product">
+        <span class="cta-dot"></span>
+        Buy Karu
+      </a>
+    </nav>
+
+    <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false">
+      <span class="sound-icon" aria-hidden="true"></span>
+      <span class="sound-label">Sound off</span>
+    </button>
+
+    <aside class="scene-rail" aria-label="Current scene">
+      <button class="scene-dot is-active" type="button" data-jump="#top" aria-label="Launch scene"></button>
+      <button class="scene-dot" type="button" data-jump="#origin" aria-label="Origin story scene"></button>
+      <button class="scene-dot" type="button" data-jump="#orbit" aria-label="Orbit scene"></button>
+      <button class="scene-dot" type="button" data-jump="#mood" aria-label="Mood scene"></button>
+      <button class="scene-dot" type="button" data-jump="#town" aria-label="Moon town scene"></button>
+      <button class="scene-dot" type="button" data-jump="#christmas" aria-label="Christmas scene"></button>
+      <button class="scene-dot" type="button" data-jump="#memory" aria-label="Memory scene"></button>
+      <button class="scene-dot" type="button" data-jump="#product" aria-label="Product scene"></button>
+      <button class="scene-dot" type="button" data-jump="#pledge" aria-label="Pledge scene"></button>
+    </aside>
+
+    <main id="top" class="story">
+      <section
+        class="scene hero-scene"
+        data-scene="0"
+        data-video="./assets/video/hero-concept.mp4"
+        data-tone="launch"
+      >
+        <div class="hero-copy reveal-block">
+          <p class="eyebrow">ToyOS creates new AI life</p>
+          <h1>Karu, the dimensional astronaut AI pet.</h1>
+          <p class="lead">
+            A pocket companion that remembers, floats, projects, and reacts like a living signal
+            from a tiny moon town.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#product">
+              <span class="play-icon" aria-hidden="true"></span>
+              See product
+            </a>
+            <a class="ghost-action" href="#origin">
+              <span class="arrow-icon" aria-hidden="true"></span>
+              Start story
+            </a>
+          </div>
+        </div>
+
+        <div class="mission-panel reveal-block" data-lag="0.16">
+          <div class="panel-topline">
+            <span>Live concept film</span>
+            <span class="pulse-chip">BG-01</span>
+          </div>
+          <div class="signal-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p>
+            Scroll through the page and the whole world behind Karu shifts from flight, to emotion,
+            to holiday memory.
+          </p>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span></span>
+          <b>Scroll</b>
+        </div>
+      </section>
+
+      <section
+        id="origin"
+        class="scene origin-scene light-scene"
+        data-scene="1"
+        data-video="./assets/video/boot-sequence.mp4"
+        data-tone="origin"
+      >
+        <div class="origin-copy reveal-block">
+          <p class="eyebrow">Origin story</p>
+          <h2>A sleepy signal becomes a friend.</h2>
+          <p>
+            Karu begins as a small moon-town transmission: curious eyes, soft logic, and a wish to
+            stay close to its human co-pilot.
+          </p>
+          <div class="story-beats">
+            <article>
+              <span>01</span>
+              <strong>Wake</strong>
+              <p>A boot animation blinks from the dark, searching for a safe room.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <strong>Bond</strong>
+              <p>Daily moments become memory stamps, moods, and projection rituals.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <strong>Orbit</strong>
+              <p>The hover base turns the desk into Karu's tiny launch pad.</p>
+            </article>
+          </div>
+        </div>
+        <div class="origin-media reveal-block" data-lag="0.18">
+          <img class="story-poster" src="./assets/image/karu-story-poster.png" alt="Karu story poster" />
+          <div class="boot-card">
+            <video muted autoplay loop playsinline preload="auto" src="./assets/video/boot-sequence.mp4"></video>
+            <img src="./assets/intro/eye-happy.png" alt="Karu happy boot eye" />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="orbit"
+        class="scene orbit-scene"
+        data-scene="2"
+        data-video="./assets/video/orbit-render.mp4"
+        data-tone="orbit"
+      >
+        <div class="section-kicker reveal-block">Hover flight</div>
+        <div class="split-stage">
+          <div class="copy-stack reveal-block">
+            <h2>White-space tech, soft toy energy.</h2>
+            <p>
+              Karu's shell reads as aerospace white, while the motion language stays small,
+              curious, and collectible.
+            </p>
+            <div class="spec-strip">
+              <span>Magnetic lift</span>
+              <span>Ambient AI</span>
+              <span>Projection eye</span>
+            </div>
+          </div>
+
+          <div class="asset-cluster reveal-block" data-lag="0.2">
+            <button class="asset-node node-primary" type="button" data-focus-copy="Hover flight body shell">
+              <img src="./assets/image/karu-home.png" alt="Karu floating home render" />
+              <span class="node-ring"></span>
+            </button>
+            <button class="asset-node node-secondary" type="button" data-focus-copy="Dimensional travel poster">
+              <img src="./assets/image/latitude-traveler.png" alt="Karu latitude traveler visual" />
+              <span class="node-ring"></span>
+            </button>
+            <button class="asset-node node-tertiary" type="button" data-focus-copy="Karu's home-world meaning board">
+              <img src="./assets/image/karu-home-meaning.png" alt="Karu home meaning visual" />
+              <span class="node-ring"></span>
+            </button>
+            <div class="focus-caption" aria-live="polite">Select a glowing subject to isolate its silhouette.</div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="mood"
+        class="scene mood-scene"
+        data-scene="3"
+        data-video="./assets/video/emotion-smile.mp4"
+        data-tone="mood"
+      >
+        <div class="mood-copy reveal-block">
+          <p class="eyebrow">Emotional weather</p>
+          <h2>Its face is not a screen. It is a little climate system.</h2>
+          <img class="wink-sticker" src="./assets/image/emoji-wink.png" alt="Karu wink expression" />
+        </div>
+        <div class="mood-console reveal-block" data-lag="0.12">
+          <div class="mood-buttons" role="tablist" aria-label="Karu emotion video">
+            <button class="mood-button is-active" type="button" data-video="./assets/video/emotion-smile.mp4" data-tone="mood">
+              <img src="./assets/image/emoji-happy.png" alt="" />
+              Smile
+            </button>
+            <button
+              class="mood-button"
+              type="button"
+              data-video="./assets/video/emotion-rain.mp4"
+              data-tone="rain"
+              data-gif="./assets/motion/rain-transition.gif"
+            >
+              <img src="./assets/image/emoji-sad.png" alt="" />
+              Rain
+            </button>
+            <button class="mood-button" type="button" data-video="./assets/video/emotion-angry.mp4" data-tone="spark">
+              <img src="./assets/image/emoji-angry.png" alt="" />
+              Spark
+            </button>
+          </div>
+          <div class="projection-board">
+            <span>Projection interaction</span>
+            <strong>Touchless mood response</strong>
+            <p>Micro reactions can become bedtime lights, desk signals, or short memory stamps.</p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="town"
+        class="scene town-scene light-scene"
+        data-scene="4"
+        data-video="./assets/video/look-left.mp4"
+        data-tone="town"
+      >
+        <div class="town-copy reveal-block">
+          <p class="eyebrow">Moon-town life</p>
+          <h2>Karu is not alone on the moon.</h2>
+          <p>
+            The world can expand into a cast of tiny residents: friends, siblings, seasonal outfits,
+            and story drops that make every update feel collectible.
+          </p>
+        </div>
+        <div class="town-grid">
+          <button class="town-card reveal-block" type="button" data-video="./assets/video/look-left.mp4" data-tone="town">
+            <img src="./assets/town/town-family-1.png" alt="Karu moon-town companion art" />
+            <span>Look left</span>
+          </button>
+          <button class="town-card reveal-block" type="button" data-video="./assets/video/look-right.mp4" data-tone="town">
+            <img src="./assets/town/town-family-2.png" alt="Karu moon-town family art" />
+            <span>Look right</span>
+          </button>
+          <button class="town-card reveal-block" type="button" data-video="./assets/video/boot-sequence.mp4" data-tone="origin">
+            <img src="./assets/town/town-family-3.png" alt="Karu moon-town sleepy resident art" />
+            <span>Wake up</span>
+          </button>
+          <button class="town-card reveal-block" type="button" data-video="./assets/video/christmas-town-loop.mp4" data-tone="holiday-town">
+            <img src="./assets/town/town-family-4.png" alt="Karu moon-town seasonal resident art" />
+            <span>Special drop</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        id="christmas"
+        class="scene christmas-scene"
+        data-scene="5"
+        data-video="./assets/video/christmas-special.mp4"
+        data-tone="holiday"
+      >
+        <div class="christmas-copy reveal-block">
+          <p class="eyebrow">Seasonal drops</p>
+          <h2>Holiday skins should feel like a living postcard, not a flat promo banner.</h2>
+        </div>
+        <div class="holiday-gallery">
+          <button
+            class="holiday-card logo-card reveal-block"
+            type="button"
+            data-video="./assets/video/christmas-special.mp4"
+            data-tone="holiday"
+          >
+            <img src="./assets/image/christmas-logo.png" alt="Karu Christmas wordmark" />
+            <span>Christmas logo</span>
+          </button>
+          <button
+            class="holiday-card tall reveal-block"
+            type="button"
+            data-video="./assets/video/christmas-town-loop.mp4"
+            data-tone="holiday-town"
+          >
+            <img src="./assets/image/christmas-12.png" alt="Karu Christmas special poster" />
+            <span>Moon-town snow loop</span>
+          </button>
+          <button
+            class="holiday-card figure-card reveal-block"
+            type="button"
+            data-video="./assets/video/christmas-special.mp4"
+            data-tone="holiday"
+          >
+            <img src="./assets/image/christmas-normal.png" alt="Karu Christmas character" />
+            <span>Collectible outfit</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        id="memory"
+        class="scene memory-scene"
+        data-scene="6"
+        data-video="./assets/video/emotion-rain.mp4"
+        data-tone="memory"
+        data-gif="./assets/motion/rain-transition.gif"
+      >
+        <div class="section-kicker reveal-block">Memory recording</div>
+        <div class="memory-layout">
+          <div class="memory-stack reveal-block">
+            <h2>Karu keeps small days from disappearing.</h2>
+            <p>
+              ToyOS can turn voice notes, places, moods, and projection moments into a private
+              timeline that feels alive.
+            </p>
+            <div class="memory-cards">
+              <article>
+                <span>01</span>
+                <strong>Morning orbit</strong>
+                <p>Desk lift detected. Bright mood saved.</p>
+              </article>
+              <article>
+                <span>02</span>
+                <strong>Rain mode</strong>
+                <p>Soft projection started for sleep.</p>
+              </article>
+              <article>
+                <span>03</span>
+                <strong>Holiday signal</strong>
+                <p>Christmas outfit unlocked for the town.</p>
+              </article>
+            </div>
+          </div>
+          <div class="emotion-sheet reveal-block" data-lag="0.2">
+            <img src="./assets/image/karu-emotions.png" alt="Karu emotion states" />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="product"
+        class="scene product-scene light-scene"
+        data-scene="7"
+        data-video="./assets/video/look-right.mp4"
+        data-tone="product"
+      >
+        <div class="product-copy reveal-block">
+          <p class="eyebrow">Product preview</p>
+          <h2>Designed as a toy, staged like a tiny spacecraft.</h2>
+          <p>
+            Replace these purchase links with final Kickstarter URLs later. For now they keep the
+            page shaped like a real campaign: product views, reward choices, and conversion actions.
+          </p>
+          <div class="buy-actions">
+            <a class="primary-action" href="#pledge">
+              <span class="play-icon" aria-hidden="true"></span>
+              Back on Kickstarter
+            </a>
+            <a class="ghost-action light" href="mailto:hello@toyos.ai">
+              <span class="arrow-icon" aria-hidden="true"></span>
+              Wholesale inquiry
+            </a>
+          </div>
+        </div>
+        <div class="product-showcase reveal-block" data-lag="0.16">
+          <div class="product-hero-card">
+            <img id="product-hero-image" src="./assets/product/karu-front.png" alt="Karu product front view" />
+          </div>
+          <div class="product-view-grid" aria-label="Product image gallery">
+            <button class="product-view is-active" type="button" data-product-image="./assets/product/karu-front.png">
+              <img src="./assets/product/karu-front.png" alt="" />
+              <span>Front</span>
+            </button>
+            <button class="product-view" type="button" data-product-image="./assets/product/patent-iso.png">
+              <img src="./assets/product/patent-iso.png" alt="" />
+              <span>Iso</span>
+            </button>
+            <button class="product-view" type="button" data-product-image="./assets/product/patent-back.png">
+              <img src="./assets/product/patent-back.png" alt="" />
+              <span>Back</span>
+            </button>
+            <button class="product-view" type="button" data-product-image="./assets/product/patent-top.png">
+              <img src="./assets/product/patent-top.png" alt="" />
+              <span>Top</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="pledge"
+        class="scene pledge-scene"
+        data-scene="8"
+        data-video="./assets/video/hero-concept.mp4"
+        data-tone="pledge"
+      >
+        <div class="pledge-shell reveal-block">
+          <div class="logo-reserve">
+            <img src="./assets/brand/toyos-logo-dark.png" alt="ToyOS" />
+            <img src="./assets/brand/karu-wordmark-source.png" alt="Karu" />
+          </div>
+          <p class="eyebrow">Kickstarter preview</p>
+          <h2>Back the first AI life from the moon town.</h2>
+          <p>
+            Built around hover flight, emotional projection, and memory rituals. The campaign page
+            can later replace these logo slots, product specs, and reward tiers with final assets.
+          </p>
+          <div class="pledge-grid">
+            <article>
+              <span>Early Karu</span>
+              <strong>Core companion</strong>
+              <p>AI pet, memory journal, hover dock preview.</p>
+            </article>
+            <article>
+              <span>Explorer pack</span>
+              <strong>Base plus projection dock</strong>
+              <p>For desks, bedrooms, and story rituals.</p>
+            </article>
+            <article>
+              <span>Holiday edition</span>
+              <strong>Christmas collectible set</strong>
+              <p>Seasonal outfit plus moon-town postcard assets.</p>
+            </article>
+          </div>
+          <a class="primary-action dark" href="mailto:hello@toyos.ai">
+            <span class="play-icon" aria-hidden="true"></span>
+            Join launch list
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script src="./vendor/gsap.min.js"></script>
+    <script src="./vendor/ScrollTrigger.min.js"></script>
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>
