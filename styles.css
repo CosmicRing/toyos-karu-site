@@ -320,10 +320,14 @@ video {
 
 .hero-scene {
   min-height: 96svh;
-  grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.62fr);
-  gap: clamp(1.5rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 0.86fr) minmax(18rem, 0.72fr);
+  gap: clamp(1.5rem, 6vw, 6rem);
   align-items: end;
   padding-bottom: clamp(4rem, 8vh, 5.6rem);
+}
+
+.hero-copy {
+  max-width: min(44rem, 52vw);
 }
 
 .eyebrow,
@@ -339,20 +343,20 @@ video {
 h1,
 h2 {
   margin: 0;
-  max-width: 12ch;
+  max-width: 11ch;
   color: white;
   letter-spacing: 0;
-  line-height: 0.94;
+  line-height: 0.98;
   text-wrap: balance;
   text-shadow: 0 16px 48px rgba(0, 0, 0, 0.36);
 }
 
 h1 {
-  font-size: clamp(3.5rem, 9vw, 8.1rem);
+  font-size: clamp(2.9rem, 6.2vw, 5.7rem);
 }
 
 h2 {
-  font-size: clamp(2.6rem, 6vw, 5.8rem);
+  font-size: clamp(2.1rem, 4.45vw, 4.45rem);
 }
 
 p {
@@ -363,10 +367,10 @@ p {
 }
 
 .lead {
-  max-width: 44rem;
+  max-width: 35rem;
   margin-top: 1.35rem;
   color: rgba(247, 251, 255, 0.87);
-  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  font-size: clamp(1rem, 1.35vw, 1.14rem);
 }
 
 .hero-actions {
@@ -780,7 +784,7 @@ p {
 }
 
 .christmas-copy h2 {
-  max-width: 15ch;
+  max-width: 13ch;
 }
 
 .holiday-gallery {
@@ -940,7 +944,7 @@ p {
 }
 
 .pledge-shell h2 {
-  max-width: 13ch;
+  max-width: 12ch;
 }
 
 .pledge-shell .eyebrow {
@@ -1497,11 +1501,11 @@ p {
   }
 
   h1 {
-    font-size: clamp(3rem, 14vw, 4.7rem);
+    font-size: clamp(2.45rem, 10vw, 3.75rem);
   }
 
   h2 {
-    font-size: clamp(2.4rem, 11vw, 4.1rem);
+    font-size: clamp(2rem, 8vw, 3.25rem);
   }
 
   .mission-panel {
@@ -1673,13 +1677,13 @@ p {
 
   h1 {
     max-width: 100%;
-    font-size: clamp(2.18rem, 8.8vw, 2.65rem);
+    font-size: clamp(1.95rem, 7.7vw, 2.35rem);
     overflow-wrap: break-word;
   }
 
   h2 {
     max-width: 100%;
-    font-size: clamp(2rem, 9.4vw, 3rem);
+    font-size: clamp(1.72rem, 7.6vw, 2.45rem);
     overflow-wrap: break-word;
   }
 
