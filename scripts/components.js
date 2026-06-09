@@ -98,16 +98,58 @@ export function setupProductGallery() {
   });
 }
 
+export function setupCinemaPlayer() {
+  const player = document.querySelector("#cinema-player");
+  const items = Array.from(document.querySelectorAll(".cinema-item"));
+
+  if (!player || !items.length) {
+    return;
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        document.body.classList.toggle("cinema-player-in-view", Boolean(entry?.isIntersecting));
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(player);
+  }
+
+  items.forEach((item) => {
+    item.addEventListener("click", () => {
+      const source = item.dataset.video;
+      if (!source) {
+        return;
+      }
+
+      items.forEach((button) => button.classList.toggle("is-active", button === item));
+      player.pause();
+      player.src = source;
+      player.load();
+      player.play().catch(() => undefined);
+
+      if (window.gsap) {
+        window.gsap.fromTo(
+          ".cinema-player-shell",
+          { boxShadow: "0 26px 80px rgba(8, 17, 29, 0.18)" },
+          { boxShadow: "0 34px 110px rgba(142, 234, 255, 0.34)", duration: 0.42, yoyo: true, repeat: 1 },
+        );
+      }
+    });
+  });
+}
+
 export function setupIntroGate() {
   const gate = document.querySelector("#intro-gate");
-  const enter = document.querySelector("#enter-site");
   const skip = document.querySelector("#skip-intro");
   const bgm = document.querySelector("#bgm");
-  const signal = document.querySelector("#signal-sfx");
-  const robot = document.querySelector("#robot-sfx");
   const soundToggle = document.querySelector("#sound-toggle");
   const soundLabel = soundToggle?.querySelector(".sound-label");
   let closing = false;
+  let closed = false;
+  let introFallback;
+  let closeFallback;
 
   if (!gate) {
     return;
@@ -120,6 +162,12 @@ export function setupIntroGate() {
     gate.style.display = "none";
     document.body.classList.add("intro-complete");
   }
+
+  const clearTimer = (timer) => {
+    if (timer) {
+      window.clearTimeout(timer);
+    }
+  };
 
   const setSoundState = (isOn) => {
     document.body.classList.toggle("sound-on", isOn);
@@ -137,44 +185,42 @@ export function setupIntroGate() {
     return audio.play().catch(() => undefined);
   };
 
-  const startSound = () => {
-    signal && (signal.currentTime = 0);
-    robot && (robot.currentTime = 0);
-    bgm && (bgm.currentTime = 0);
-
-    tryPlay(signal, 0.58);
-    window.setTimeout(() => tryPlay(robot, 0.42), 260);
-    return tryPlay(bgm, 0.24).then(() => {
-      if (bgm && !bgm.paused) {
-        setSoundState(true);
-      }
-    });
-  };
-
-  const closeGate = (withSound) => {
-    if (closing) {
+  const closeGate = () => {
+    if (closing || closed) {
       return;
     }
     closing = true;
+    clearTimer(introFallback);
+    gate.style.pointerEvents = "none";
 
-    if (withSound) {
-      startSound();
+    const finishClose = () => {
+      if (closed) {
+        return;
+      }
+      closed = true;
+      clearTimer(closeFallback);
+      gate.hidden = true;
+      gate.style.display = "none";
+      document.body.classList.add("intro-complete");
+    };
+
+    closeFallback = window.setTimeout(finishClose, 950);
+
+    if (!window.gsap) {
+      finishClose();
+      return;
     }
 
     window.gsap
       .timeline({
-        defaults: { duration: 0.72, ease: "power3.inOut" },
-        onComplete: () => {
-          gate.hidden = true;
-          document.body.classList.add("intro-complete");
-        },
+        defaults: { duration: 0.62, ease: "power3.inOut" },
+        onComplete: finishClose,
       })
-      .to(".signal-window", { autoAlpha: 0, y: -36, scale: 0.96 })
+      .to(".transition-window", { autoAlpha: 0, y: -26, scale: 1.04 })
       .to(".opening-gate", { autoAlpha: 0 }, "<0.18");
   };
 
-  enter?.addEventListener("click", () => closeGate(true));
-  skip?.addEventListener("click", () => closeGate(false));
+  skip?.addEventListener("click", () => closeGate());
 
   soundToggle?.addEventListener("click", () => {
     if (!bgm || bgm.paused) {
@@ -187,19 +233,30 @@ export function setupIntroGate() {
   });
 
   if (!shouldSkipIntro) {
-    window.gsap
-      .timeline({ defaults: { ease: "power3.out" } })
-      .from(".signal-window", { autoAlpha: 0, y: 34, scale: 0.96, duration: 0.9 })
-      .from(".gate-stars span", { autoAlpha: 0, scale: 0.4, stagger: 0.08, duration: 0.45 }, "<0.08")
-      .from(".signal-screen", { clipPath: "inset(50% 0 50% 0)", duration: 0.68 }, "<0.2");
+    introFallback = window.setTimeout(closeGate, 4300);
+
+    if (window.gsap) {
+      window.gsap
+        .timeline({
+          defaults: { ease: "power3.out" },
+          onComplete: () => window.setTimeout(closeGate, 620),
+        })
+        .from(".transition-window", { autoAlpha: 0, y: 34, scale: 0.96, duration: 0.72 })
+        .from(".gate-stars span", { autoAlpha: 0, scale: 0.4, stagger: 0.08, duration: 0.42 }, "<0.05")
+        .from(".transit-copy > *", { autoAlpha: 0, y: 18, stagger: 0.09, duration: 0.5 }, "<0.1")
+        .from(".signal-screen", { clipPath: "inset(48% 0 48% 0)", duration: 0.58 }, "<0.12")
+        .fromTo(".transit-progress span", { scaleX: 0 }, { scaleX: 1, transformOrigin: "left", duration: 2.35, ease: "none" }, "<0.1");
+    }
   }
 
-  window.gsap.to(".scan-line", {
-    yPercent: 118,
-    duration: 1.6,
-    repeat: -1,
-    ease: "none",
-  });
+  if (window.gsap) {
+    window.gsap.to(".scan-line", {
+      yPercent: 118,
+      duration: 1.6,
+      repeat: -1,
+      ease: "none",
+    });
+  }
 }
 
 export function setupSubjectFocus() {

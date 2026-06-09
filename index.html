@@ -30,7 +30,7 @@
       <div class="soft-orbit orbit-two"></div>
     </div>
 
-    <div id="intro-gate" class="opening-gate" role="dialog" aria-label="Karu opening transmission">
+    <div id="intro-gate" class="opening-gate" aria-label="Karu opening transition">
       <audio id="bgm" src="./assets/audio/space-cute-bgm.mp3" loop preload="metadata"></audio>
       <audio id="signal-sfx" src="./assets/audio/mysterious-signal.mp3" preload="auto"></audio>
       <audio id="robot-sfx" src="./assets/audio/robot-signal.mp3" preload="auto"></audio>
@@ -41,27 +41,19 @@
         <span></span>
         <span></span>
       </div>
-      <div class="signal-window">
-        <p class="transmission-label">Deep-space transmission 00:KARU</p>
-        <h2>Mysterious signal from Moon Town.</h2>
-        <div class="signal-screen">
+      <div class="transition-window">
+        <div class="transit-copy">
+          <p class="transmission-label">Deep-space transmission 00:KARU</p>
+          <h2>Signal acquired.</h2>
+          <p>Karu is crossing from Moon Town into your room.</p>
+        </div>
+        <div class="signal-screen transit-screen">
           <video muted autoplay loop playsinline preload="auto" src="./assets/video/boot-sequence.mp4"></video>
           <img src="./assets/intro/star-eyes.png" alt="Karu star-eye signal" />
           <div class="scan-line" aria-hidden="true"></div>
         </div>
-        <p>
-          A tiny AI life is waking up in orbit. Receive the signal to enter with sound, or enter quietly.
-        </p>
-        <div class="gate-actions">
-          <button id="enter-site" class="primary-action" type="button">
-            <span class="play-icon" aria-hidden="true"></span>
-            Receive Karu signal
-          </button>
-          <button id="skip-intro" class="ghost-action" type="button">
-            <span class="arrow-icon" aria-hidden="true"></span>
-            Enter quietly
-          </button>
-        </div>
+        <div class="transit-progress" aria-hidden="true"><span></span></div>
+        <button id="skip-intro" class="intro-skip" type="button">Skip</button>
       </div>
     </div>
 
@@ -76,6 +68,7 @@
         </span>
       </a>
       <div class="nav-links" aria-label="Story sections">
+        <a href="#cinema">Cinema</a>
         <a href="#origin">Story</a>
         <a href="#orbit">Orbit</a>
         <a href="#mood">Mood</a>
@@ -96,6 +89,7 @@
 
     <aside class="scene-rail" aria-label="Current scene">
       <button class="scene-dot is-active" type="button" data-jump="#top" aria-label="Launch scene"></button>
+      <button class="scene-dot" type="button" data-jump="#cinema" aria-label="Cinema scene"></button>
       <button class="scene-dot" type="button" data-jump="#origin" aria-label="Origin story scene"></button>
       <button class="scene-dot" type="button" data-jump="#orbit" aria-label="Orbit scene"></button>
       <button class="scene-dot" type="button" data-jump="#mood" aria-label="Mood scene"></button>
@@ -125,9 +119,13 @@
               <span class="play-icon" aria-hidden="true"></span>
               See product
             </a>
-            <a class="ghost-action" href="#origin">
+            <a class="ghost-action" href="#cinema">
+              <span class="play-icon" aria-hidden="true"></span>
+              Watch full film
+            </a>
+            <a class="ghost-action compact-action" href="#origin">
               <span class="arrow-icon" aria-hidden="true"></span>
-              Start story
+              Story
             </a>
           </div>
         </div>
@@ -156,9 +154,70 @@
       </section>
 
       <section
+        id="cinema"
+        class="scene cinema-scene light-scene"
+        data-scene="1"
+        data-video="./assets/video/hero-concept.mp4"
+        data-tone="cinema"
+      >
+        <div class="cinema-copy reveal-block">
+          <p class="eyebrow">Full video cinema</p>
+          <h2>Background moments, now watchable from start to end.</h2>
+          <p>
+            The scroll background keeps the page cinematic, but this player lets visitors watch the
+            complete Karu clips with normal video controls.
+          </p>
+        </div>
+        <div class="cinema-player-shell reveal-block" data-lag="0.16">
+          <video
+            id="cinema-player"
+            controls
+            playsinline
+            preload="metadata"
+            poster="./assets/product/hero-video-cover.jpg"
+            src="./assets/video/hero-concept.mp4"
+          ></video>
+          <div class="cinema-playlist" aria-label="Full video playlist">
+            <button class="cinema-item is-active" type="button" data-video="./assets/video/hero-concept.mp4">
+              <span>01</span>
+              Concept film
+            </button>
+            <button class="cinema-item" type="button" data-video="./assets/video/orbit-render.mp4">
+              <span>02</span>
+              Hover orbit
+            </button>
+            <button class="cinema-item" type="button" data-video="./assets/video/emotion-smile.mp4">
+              <span>03</span>
+              Smile mood
+            </button>
+            <button class="cinema-item" type="button" data-video="./assets/video/emotion-rain.mp4">
+              <span>04</span>
+              Rain mood
+            </button>
+            <button class="cinema-item" type="button" data-video="./assets/video/christmas-special.mp4">
+              <span>05</span>
+              Christmas special
+            </button>
+            <button class="cinema-item" type="button" data-video="./assets/video/christmas-town-loop.mp4">
+              <span>06</span>
+              Moon-town snow loop
+            </button>
+            <button class="cinema-item" type="button" data-video="./assets/video/look-left.mp4">
+              <span>07</span>
+              Look left
+            </button>
+            <button class="cinema-item" type="button" data-video="./assets/video/look-right.mp4">
+              <span>08</span>
+              Look right
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
         id="origin"
         class="scene origin-scene light-scene"
-        data-scene="1"
+        data-scene="2"
         data-video="./assets/video/boot-sequence.mp4"
         data-tone="origin"
       >
@@ -199,7 +258,7 @@
       <section
         id="orbit"
         class="scene orbit-scene"
-        data-scene="2"
+        data-scene="3"
         data-video="./assets/video/orbit-render.mp4"
         data-tone="orbit"
       >
@@ -239,7 +298,7 @@
       <section
         id="mood"
         class="scene mood-scene"
-        data-scene="3"
+        data-scene="4"
         data-video="./assets/video/emotion-smile.mp4"
         data-tone="mood"
       >
@@ -280,7 +339,7 @@
       <section
         id="town"
         class="scene town-scene light-scene"
-        data-scene="4"
+        data-scene="5"
         data-video="./assets/video/look-left.mp4"
         data-tone="town"
       >
@@ -315,7 +374,7 @@
       <section
         id="christmas"
         class="scene christmas-scene"
-        data-scene="5"
+        data-scene="6"
         data-video="./assets/video/christmas-special.mp4"
         data-tone="holiday"
       >
@@ -357,7 +416,7 @@
       <section
         id="memory"
         class="scene memory-scene"
-        data-scene="6"
+        data-scene="7"
         data-video="./assets/video/emotion-rain.mp4"
         data-tone="memory"
         data-gif="./assets/motion/rain-transition.gif"
@@ -397,7 +456,7 @@
       <section
         id="product"
         class="scene product-scene light-scene"
-        data-scene="7"
+        data-scene="8"
         data-video="./assets/video/look-right.mp4"
         data-tone="product"
       >
@@ -447,7 +506,7 @@
       <section
         id="pledge"
         class="scene pledge-scene"
-        data-scene="8"
+        data-scene="9"
         data-video="./assets/video/hero-concept.mp4"
         data-tone="pledge"
       >

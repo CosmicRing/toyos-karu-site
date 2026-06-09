@@ -1,5 +1,6 @@
 import { VideoBackgroundController } from "./background-controller.js";
 import {
+  setupCinemaPlayer,
   setupHolidayCards,
   setupIntroGate,
   setupMagneticParallax,
@@ -25,6 +26,7 @@ const controller = new VideoBackgroundController({
 
 setupSceneRail({ controller, sections });
 setupIntroGate();
+setupCinemaPlayer();
 setupMoodConsole(controller);
 setupHolidayCards(controller);
 setupTownCards(controller);
